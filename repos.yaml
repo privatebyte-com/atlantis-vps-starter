@@ -1,0 +1,21 @@
+# Server-side Atlantis policy:
+# - Requires approved & mergeable PRs before `atlantis apply`
+# - Disables arbitrary repo-side custom workflows
+# - Enforces strict `-lockfile=readonly` so provider checksums cannot drift silently
+repos:
+  - id: "/.*/"
+    apply_requirements: [approved, mergeable]
+    allow_custom_workflows: false
+    allowed_overrides: []
+    workflow: strict-locked
+
+workflows:
+  strict-locked:
+    plan:
+      steps:
+        - init:
+            extra_args: ["-lockfile=readonly"]
+        - plan
+    apply:
+      steps:
+        - apply

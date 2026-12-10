@@ -1,0 +1,19 @@
+services:
+  atlantis:
+    image: ghcr.io/runatlantis/atlantis:v0.31.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4141:4141"
+    env_file:
+      - .env
+    environment:
+      ATLANTIS_REPO_CONFIG: "/etc/atlantis/repos.yaml"
+      ATLANTIS_HIDE_PREV_PLAN_COMMENTS: "true"
+      ATLANTIS_WRITE_GIT_CREDS: "false"
+      ATLANTIS_WEB_BASIC_AUTH: "true"
+    volumes:
+      - ./repos.yaml:/etc/atlantis/repos.yaml:ro
+      - atlantis_data:/home/atlantis/.atlantis
+
+volumes:
+  atlantis_data:

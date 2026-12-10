@@ -1,0 +1,4 @@
+.env
+*.tfstate
+*.tfstate.*
+.DS_Store

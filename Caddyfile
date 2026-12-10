@@ -1,0 +1,5 @@
+# Minimal Caddy reverse proxy fronting Atlantis with automatic TLS.
+# Restrict non-webhook paths to your VPN / management IP where possible.
+atlantis.example.com {
+    reverse_proxy 127.0.0.1:4141
+}
